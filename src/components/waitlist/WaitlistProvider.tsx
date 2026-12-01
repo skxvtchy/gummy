@@ -55,7 +55,7 @@ export function WaitlistProvider({ children }: { children: ReactNode }) {
   const goTo = useCallback((f?: FlavorOptionId) => {
     if (f) setFlavor(f);
     const section = document.getElementById("waitlist");
-    section?.scrollIntoView({ behavior: "smooth", block: "start" });
+    section?.scrollIntoView({ behavior: "smooth", block: "center" });
     // focus once the smooth scroll has mostly finished
     window.setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 650);
   }, []);

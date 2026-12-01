@@ -6,7 +6,7 @@ A Next.js pre-launch site for **Sunbear**, a caffeinated gummy brand. It has rea
 
 - **3D hero:** a big glossy gummy bear drops in, follows your cursor and wobbles like jelly when you click it, with floating bears, bolts and sugar-coated rings around it.
 - **Flavor explorer:** spin the bear by dragging, and the 3D scene recolors as you switch flavors. Sour Apple gets a sugar coat. "I want ___ first" jumps to the waitlist with that flavor picked.
-- **Waitlist:** email signup with a flavor vote. Signups get their place in line ("You're #42"), a share button, and a header badge that remembers them on that device.
+- **Waitlist, front and center:** the email signup and flavor vote sit right in the hero, so it's the first thing visitors see. Signups get their place in line ("You're #42"), a share button, and a header badge that remembers them on that device. Every other call to action on the page scrolls back up to it.
 - **Spam protection:** email validation, a hidden honeypot field, de-duplication (case-insensitive) and a per-IP rate limit.
 - **CSV export** of the list, protected by a secret token.
 
@@ -53,6 +53,7 @@ You can also browse the data in the Upstash console:
 | Waitlist storage and rate limit | `src/lib/waitlist.ts` |
 | Gummy shapes | `src/components/three/geometry.ts` |
 | Jelly material and sugar coat | `src/components/three/Gummy.tsx` |
+| Waitlist form | `src/components/sections/Waitlist.tsx` |
 | Page sections | `src/components/sections/` |
 
 Before launching, check the product claims, nutrition numbers and caffeine warnings in the FAQ and footer against your real product, and make sure the privacy promise in the waitlist form and FAQ ("we never sell your info") matches what you'll actually do.

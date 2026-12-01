@@ -138,7 +138,8 @@ function HeroGummies({ reducedMotion }: { reducedMotion: boolean }) {
       const k = 1 - Math.exp(-delta * 3);
       rig.current.rotation.y = THREE.MathUtils.lerp(rig.current.rotation.y, pointer.x * 0.18, k);
       rig.current.rotation.x = THREE.MathUtils.lerp(rig.current.rotation.x, -pointer.y * 0.1, k);
-      rig.current.position.y = progress * 1.6;
+      // on phones the hero is taller than the screen, so skip the drift
+      rig.current.position.y = isWide ? progress * 1.6 : 0;
     }
     const g = hero.current?.group;
     if (g) {
