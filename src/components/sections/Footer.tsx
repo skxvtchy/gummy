@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { WaitlistButton } from "@/components/waitlist/WaitlistProvider";
 import { FLAVORS, NUTRITION } from "@/lib/catalog";
 import { BRAND } from "@/lib/brand";
 import { GummyBearIcon, SunBearIcon } from "@/components/ui/icons";
@@ -19,9 +20,7 @@ export function Footer() {
             ))}
           </div>
           <h2 className="display mt-6 text-[clamp(3rem,9vw,7.5rem)] [text-shadow:6px_6px_0_var(--color-ink)]">Ready to bite?</h2>
-          <a href="#shop" className="btn btn-yellow mt-8 text-xl">
-            Get your gummies ⚡
-          </a>
+          <WaitlistButton className="btn btn-yellow mt-8 text-xl">Join the waitlist ⚡</WaitlistButton>
         </div>
 
         <div className="mt-24 grid gap-10 border-t-[3px] border-white/30 pt-10 md:grid-cols-[1.5fr_1fr_1fr]">
@@ -37,7 +36,7 @@ export function Footer() {
             <ul className="mt-3 flex flex-col gap-2 font-semibold text-white/85">
               <li><Link className="hover:underline" href="/#flavors">Flavors</Link></li>
               <li><Link className="hover:underline" href="/#science">What&apos;s inside</Link></li>
-              <li><Link className="hover:underline" href="/#shop">Shop</Link></li>
+              <li><Link className="hover:underline" href="/#waitlist">Waitlist</Link></li>
               <li><Link className="hover:underline" href="/#faq">FAQ</Link></li>
             </ul>
           </nav>

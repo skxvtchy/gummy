@@ -3,9 +3,9 @@
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "motion/react";
 import { useRef, useState } from "react";
-import { useCart } from "@/components/cart/CartProvider";
 import { useInView, usePrefersReducedMotion } from "@/components/three/useInView";
-import { FLAVORS, formatPrice, getProduct } from "@/lib/catalog";
+import { useWaitlist } from "@/components/waitlist/WaitlistProvider";
+import { FLAVORS } from "@/lib/catalog";
 
 const FlavorScene = dynamic(() => import("@/components/three/FlavorScene"), { ssr: false });
 
@@ -15,8 +15,7 @@ export function Flavors() {
   const reduced = usePrefersReducedMotion();
   const [index, setIndex] = useState(0);
   const flavor = FLAVORS[index];
-  const { add } = useCart();
-  const daily = getProduct("daily")!;
+  const { goTo } = useWaitlist();
 
   return (
     <section
@@ -81,12 +80,9 @@ export function Flavors() {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <button type="button" className="btn btn-primary text-lg transition-colors" style={{ background: flavor.deep }} onClick={() => add("daily", flavor.id)}>
-              Add {daily.name} · {formatPrice(daily.price)}
+            <button type="button" className="btn btn-primary text-lg transition-colors" style={{ background: flavor.deep }} onClick={() => goTo(flavor.id)}>
+              I want {flavor.short} first ⚡
             </button>
-            <a href="#shop" className="font-extrabold underline decoration-[3px] underline-offset-4">
-              See all sizes →
-            </a>
           </div>
         </div>
       </div>

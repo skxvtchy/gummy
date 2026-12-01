@@ -2,15 +2,14 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource/bagel-fat-one";
 import "@fontsource-variable/bricolage-grotesque";
 import "./globals.css";
-import { CartDrawer } from "@/components/cart/CartDrawer";
-import { CartProvider } from "@/components/cart/CartProvider";
 import { Header } from "@/components/sections/Header";
+import { WaitlistProvider } from "@/components/waitlist/WaitlistProvider";
 import { BRAND } from "@/lib/brand";
 
 export const metadata: Metadata = {
   metadataBase: process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL) : undefined,
   title: {
-    default: `${BRAND.name}: Caffeinated Gummies`,
+    default: `${BRAND.name}: Caffeinated Gummies, Coming Soon`,
     template: `%s · ${BRAND.name}`,
   },
   description: BRAND.description,
@@ -29,11 +28,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased">
       <body className="flex min-h-full flex-col">
-        <CartProvider>
+        <WaitlistProvider>
           <Header />
           {children}
-          <CartDrawer />
-        </CartProvider>
+        </WaitlistProvider>
       </body>
     </html>
   );

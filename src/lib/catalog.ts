@@ -1,10 +1,7 @@
-// Product catalog. Imported by client components (for display) and by the
-// checkout API route (for pricing). The server only trusts prices from
-// this file, never prices sent by the browser.
+// Flavors and nutrition facts, shared by the page and the waitlist API.
 
 export type FlavorId = "cherry" | "mango" | "razz" | "apple";
 export type FlavorOptionId = FlavorId | "variety";
-export type ProductId = "starter" | "daily" | "jar";
 
 export type Flavor = {
   id: FlavorId;
@@ -73,52 +70,13 @@ export const FLAVORS: Flavor[] = [
   },
 ];
 
+/** Waitlist option for people who want every flavor. */
 export const VARIETY = {
   id: "variety" as const,
-  name: "Variety Mix",
-  short: "Mix",
+  name: "All of them",
+  short: "All of them",
   color: "#ff4fa3",
 };
-
-export type Product = {
-  id: ProductId;
-  name: string;
-  count: number;
-  /** Price in cents (USD) */
-  price: number;
-  /** Optional "was" price in cents */
-  compareAt?: number;
-  tag?: string;
-  blurb: string;
-};
-
-export const PRODUCTS: Product[] = [
-  {
-    id: "starter",
-    name: "Starter Pouch",
-    count: 20,
-    price: 1800,
-    blurb: "10 servings. Find your flavor.",
-  },
-  {
-    id: "daily",
-    name: "Daily Pouch",
-    count: 40,
-    price: 3200,
-    compareAt: 3600,
-    tag: "Most popular",
-    blurb: "20 servings. A month of mornings.",
-  },
-  {
-    id: "jar",
-    name: "Mega Jar",
-    count: 100,
-    price: 6500,
-    compareAt: 9000,
-    tag: "Best value",
-    blurb: "50 servings. For the whole crew.",
-  },
-];
 
 export const NUTRITION = {
   caffeinePerGummy: 40,
@@ -129,76 +87,14 @@ export const NUTRITION = {
   maxGummiesPerDay: 6,
 };
 
-export const FREE_SHIPPING_THRESHOLD = 3500; // cents
-export const STANDARD_SHIPPING = 495; // cents
-export const EXPRESS_SHIPPING = 1295; // cents
-export const MAX_QTY_PER_LINE = 20;
-export const MAX_LINES = 24;
-
 export function getFlavor(id: string): Flavor | undefined {
   return FLAVORS.find((f) => f.id === id);
-}
-
-export function getProduct(id: string): Product | undefined {
-  return PRODUCTS.find((p) => p.id === id);
 }
 
 export function flavorOptionName(id: FlavorOptionId): string {
   return id === "variety" ? VARIETY.name : (getFlavor(id)?.name ?? id);
 }
 
-export function flavorOptionColor(id: FlavorOptionId): string {
-  return id === "variety" ? VARIETY.color : (getFlavor(id)?.color ?? "#ff1f4b");
-}
-
 export function isFlavorOption(id: unknown): id is FlavorOptionId {
   return id === "variety" || FLAVORS.some((f) => f.id === id);
-}
-
-export function formatPrice(cents: number): string {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    minimumFractionDigits: cents % 100 === 0 ? 0 : 2,
-  }).format(cents / 100);
-}
-
-export type CartLineInput = {
-  productId: string;
-  flavorId: string;
-  quantity: number;
-};
-
-export type ResolvedLine = {
-  product: Product;
-  flavorId: FlavorOptionId;
-  quantity: number;
-  unitAmount: number;
-};
-
-/**
- * Validates untrusted cart input against the catalog. Returns null when the
- * input is malformed, so the caller can reject the request.
- */
-export function resolveCart(input: unknown): ResolvedLine[] | null {
-  if (!Array.isArray(input) || input.length === 0 || input.length > MAX_LINES) {
-    return null;
-  }
-  const lines: ResolvedLine[] = [];
-  for (const raw of input) {
-    if (typeof raw !== "object" || raw === null) return null;
-    const { productId, flavorId, quantity } = raw as Record<string, unknown>;
-    const product = typeof productId === "string" ? getProduct(productId) : undefined;
-    if (!product || !isFlavorOption(flavorId)) return null;
-    if (
-      typeof quantity !== "number" ||
-      !Number.isInteger(quantity) ||
-      quantity < 1 ||
-      quantity > MAX_QTY_PER_LINE
-    ) {
-      return null;
-    }
-    lines.push({ product, flavorId, quantity, unitAmount: product.price });
-  }
-  return lines;
 }

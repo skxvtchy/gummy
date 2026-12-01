@@ -8,7 +8,7 @@ function mix(hex: string, target: string, amount: number) {
   return `#${((1 << 24) | (m(16) << 16) | (m(8) << 8) | m(0)).toString(16).slice(1)}`;
 }
 
-/** Glossy 2D gummy bear for UI (cart, product art, success page). */
+/** Glossy 2D gummy bear for UI. */
 export function GummyBearIcon(props: { color: string } & SVGProps<SVGSVGElement>) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   return <GummyBearArt gradientId={id} {...props} />;
@@ -106,15 +106,6 @@ export function BoltIcon({ color = "#ff1f4b", ...props }: { color?: string } & S
         strokeWidth="1.5"
       />
       <path d="M31 9h12L33 27" fill="none" stroke="#fff" strokeOpacity="0.7" strokeWidth="3.5" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-export function CartIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
-      <path d="M5 7h14l-1.4 10.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8L5 7Z" />
-      <path d="M9 10V6a3 3 0 0 1 6 0v4" />
     </svg>
   );
 }

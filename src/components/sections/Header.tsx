@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useCart } from "@/components/cart/CartProvider";
-import { CartIcon, SunBearIcon } from "@/components/ui/icons";
+import { useWaitlist } from "@/components/waitlist/WaitlistProvider";
+import { SunBearIcon } from "@/components/ui/icons";
 import { BRAND } from "@/lib/brand";
 
 const LINKS = [
   { href: "/#flavors", label: "Flavors" },
   { href: "/#science", label: "What's inside" },
-  { href: "/#shop", label: "Shop" },
+  { href: "/#waitlist", label: "Waitlist" },
   { href: "/#faq", label: "FAQ" },
 ];
 
@@ -23,9 +23,8 @@ export function Logo({ className = "" }: { className?: string }) {
 }
 
 export function Header() {
-  const { count, open } = useCart();
+  const { joined, goTo } = useWaitlist();
   const [scrolled, setScrolled] = useState(false);
-  const [bump, setBump] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -33,15 +32,6 @@ export function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  // little bounce on the cart badge whenever the count changes
-  useEffect(() => {
-    if (count === 0) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- trigger a short CSS animation
-    setBump(true);
-    const t = setTimeout(() => setBump(false), 350);
-    return () => clearTimeout(t);
-  }, [count]);
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5">
@@ -65,28 +55,15 @@ export function Header() {
             </li>
           ))}
         </ul>
-        <div className="flex items-center gap-2">
-          <Link href="/#shop" className="btn btn-primary hidden !px-4 !py-2 text-sm sm:inline-flex">
-            Shop now
-          </Link>
-          <button
-            type="button"
-            onClick={open}
-            className="relative grid size-11 place-items-center rounded-full border-[3px] border-ink bg-lemon shadow-[3px_3px_0_var(--color-ink)] transition-transform hover:-translate-y-0.5 active:translate-y-0.5"
-            aria-label={`Open cart, ${count} item${count === 1 ? "" : "s"}`}
-          >
-            <CartIcon className="size-5" />
-            {count > 0 ? (
-              <span
-                className={`absolute -top-2 -right-2 grid min-w-6 place-items-center rounded-full border-2 border-ink bg-cherry px-1 text-xs font-extrabold text-white transition-transform ${
-                  bump ? "scale-125" : "scale-100"
-                }`}
-              >
-                {count}
-              </span>
-            ) : null}
+        {joined ? (
+          <span className="flex items-center gap-1.5 rounded-full border-[3px] border-ink bg-apple px-4 py-2 text-sm font-extrabold">
+            ✓ <span className="hidden sm:inline">You&apos;re</span> #{joined.position}
+          </span>
+        ) : (
+          <button type="button" onClick={() => goTo()} className="btn btn-primary !px-4 !py-2 text-sm">
+            Join the waitlist
           </button>
-        </div>
+        )}
       </nav>
     </header>
   );

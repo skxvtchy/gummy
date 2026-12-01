@@ -3,6 +3,14 @@ import { NUTRITION } from "@/lib/catalog";
 
 const FAQS = [
   {
+    q: "When can I get some?",
+    a: "We're putting the finishing touches on the recipes now. Join the waitlist and you'll be the first to know the moment they're ready.",
+  },
+  {
+    q: "What do you do with my email?",
+    a: "We only use it to tell you about the Sunbear launch. We never sell it or share it, and you can ask us to remove it anytime.",
+  },
+  {
     q: "How much caffeine is in each gummy?",
     a: `Each gummy has ${NUTRITION.caffeinePerGummy}mg of natural caffeine, about half a cup of coffee. A typical serving is ${NUTRITION.gummiesPerServing} gummies (${NUTRITION.caffeinePerGummy * NUTRITION.gummiesPerServing}mg). New to caffeine? Start with one.`,
   },
@@ -25,10 +33,6 @@ const FAQS = [
   {
     q: "Who shouldn't eat them?",
     a: "They're not for children under 18, anyone pregnant or nursing, or people sensitive to caffeine. If you have a medical condition or take medication, check with your doctor first. Keep them out of reach of kids. They look (and taste) like candy.",
-  },
-  {
-    q: "How does shipping work?",
-    a: "Orders ship within the US. Standard shipping is free on orders over $35, and express is available at checkout. Payment is handled securely by Stripe.",
   },
 ];
 

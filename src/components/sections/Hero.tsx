@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { motion } from "motion/react";
 import { useRef, useState } from "react";
 import { useInView, usePrefersReducedMotion } from "@/components/three/useInView";
+import { WaitlistButton } from "@/components/waitlist/WaitlistProvider";
 import { BRAND } from "@/lib/brand";
 import { NUTRITION } from "@/lib/catalog";
 
@@ -32,7 +33,7 @@ export function Hero() {
       <div className="pointer-events-none mx-auto flex max-w-6xl flex-col px-5 pt-24 pb-6 sm:pt-28 md:h-full md:justify-center md:pt-20 md:pb-10">
         <div className="max-w-xl">
           <motion.p variants={fadeUp} initial="hidden" animate="show" custom={0} className="eyebrow pointer-events-auto">
-            <span className="size-2 animate-pulse rounded-full bg-apple" /> New: Sour Apple Spark
+            <span className="size-2 animate-pulse rounded-full bg-cherry" /> Coming soon · 4 flavors
           </motion.p>
           <motion.h1 variants={fadeUp} initial="hidden" animate="show" custom={1} className="display mt-4 text-[clamp(3.2rem,9vw,7rem)]">
             Bite into
@@ -49,9 +50,7 @@ export function Hero() {
             {BRAND.description}
           </motion.p>
           <motion.div variants={fadeUp} initial="hidden" animate="show" custom={3} className="pointer-events-auto mt-7 flex flex-wrap gap-3">
-            <a href="#shop" className="btn btn-primary text-lg">
-              Shop the buzz ⚡
-            </a>
+            <WaitlistButton className="btn btn-primary text-lg">Join the waitlist ⚡</WaitlistButton>
             <a href="#flavors" className="btn btn-light text-lg">
               Meet the flavors
             </a>
