@@ -84,7 +84,7 @@ export function WaitlistSignup() {
   }
 
   return (
-    <div id="waitlist" className="sticker relative w-full max-w-xl p-5 sm:p-6">
+    <div id="waitlist" className="relative w-full max-w-xl rounded-[1.75rem] border border-ink/10 bg-paper/85 p-5 backdrop-blur-md sm:p-7">
       <AnimatePresence mode="wait" initial={false}>
         {joined ? (
           <motion.div
@@ -97,17 +97,17 @@ export function WaitlistSignup() {
             role="status"
           >
             {celebrate ? <SuccessBurst /> : null}
-            <p className="text-sm font-extrabold tracking-wider text-apple uppercase">✓ You&apos;re on the list</p>
-            <p className="display mt-2 text-4xl sm:text-5xl">
-              You&apos;re <span className="candy-text inline-block -rotate-3">#{joined.position}</span> in line!
+            <p className="eyebrow text-wine">✓ You&apos;re on the list</p>
+            <p className="display mt-3 text-5xl sm:text-6xl">
+              You&apos;re <em className="text-wine">#{joined.position}</em> in line.
             </p>
-            <p className="mt-3 font-semibold text-ink/75">
+            <p className="mt-3 leading-relaxed text-ink/75">
               We&apos;ll email you the moment {BRAND.name} drops
               {joined.flavor === "variety" ? ", with every flavor ready to go." : `, with ${flavorOptionName(joined.flavor)} first in your hands.`}
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-4">
-              <button type="button" onClick={share} className="btn btn-yellow">
-                {copied ? "Link copied!" : "Tell a friend ☀️"}
+              <button type="button" onClick={share} className="btn btn-primary">
+                {copied ? "Link copied" : "Tell a friend"}
               </button>
               <button
                 type="button"
@@ -115,7 +115,7 @@ export function WaitlistSignup() {
                   setCelebrate(false);
                   setJoined(null);
                 }}
-                className="text-sm font-extrabold underline decoration-2 underline-offset-4"
+                className="text-sm underline underline-offset-4 hover:text-wine"
               >
                 Add another email
               </button>
@@ -130,8 +130,8 @@ export function WaitlistSignup() {
             exit={{ opacity: 0, y: -10 }}
             className="relative"
           >
-            <label htmlFor="waitlist-email" className="flex items-center gap-2 text-sm font-extrabold tracking-wider uppercase">
-              <span className="size-2 animate-pulse rounded-full bg-cherry" />
+            <label htmlFor="waitlist-email" className="eyebrow">
+              <span className="size-1.5 animate-pulse rounded-full bg-wine" />
               Join the waitlist
             </label>
             <div className="mt-3 flex flex-col gap-3 sm:flex-row">
@@ -146,10 +146,10 @@ export function WaitlistSignup() {
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="min-w-0 flex-1 rounded-full border-[3px] border-ink bg-cream px-5 py-3 text-lg font-semibold placeholder:text-ink/35 focus:bg-white focus:outline-3 focus:outline-offset-2 focus:outline-razz"
+                className="min-w-0 flex-1 rounded-full border border-ink/30 bg-cream px-5 py-2.5 text-[1.05rem] placeholder:text-ink/35 focus:border-ink focus:bg-white focus:outline-none"
               />
-              <button type="submit" disabled={status === "loading"} className="btn btn-primary text-lg whitespace-nowrap">
-                {status === "loading" ? "Saving…" : "Save my spot ⚡"}
+              <button type="submit" disabled={status === "loading"} className="btn btn-primary whitespace-nowrap">
+                {status === "loading" ? "Saving…" : "Save my spot"}
               </button>
             </div>
 
@@ -162,13 +162,13 @@ export function WaitlistSignup() {
             </div>
 
             <fieldset className="mt-4">
-              <legend className="text-sm font-bold text-ink/70">Which flavor are you most excited for?</legend>
+              <legend className="text-sm text-ink/65">Which flavor are you most excited for?</legend>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {OPTIONS.map((o) => (
                   <label
                     key={o.id}
-                    className={`cursor-pointer rounded-full border-2 px-2.5 py-0.5 text-sm font-extrabold transition-all has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-razz ${
-                      flavor === o.id ? "border-ink bg-ink text-white" : "border-ink/20 bg-white hover:border-ink"
+                    className={`cursor-pointer rounded-full border px-3 py-1 text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-wine ${
+                      flavor === o.id ? "border-ink bg-ink text-cream" : "border-ink/20 hover:border-ink"
                     }`}
                   >
                     <input
@@ -180,7 +180,7 @@ export function WaitlistSignup() {
                       className="sr-only"
                     />
                     <span
-                      className="mr-1.5 inline-block size-2.5 rounded-full border border-ink align-[-1px]"
+                      className="mr-1.5 inline-block size-2.5 rounded-full align-[-1px]"
                       style={{ background: o.id === "variety" ? VARIETY_BG : o.color }}
                     />
                     {o.label}
@@ -190,12 +190,12 @@ export function WaitlistSignup() {
             </fieldset>
 
             {error ? (
-              <p role="alert" className="mt-4 rounded-2xl border-2 border-cherry bg-blush px-4 py-2.5 text-sm font-bold text-[#a3002b]">
+              <p role="alert" className="mt-4 rounded-2xl border border-wine/40 bg-blush/60 px-4 py-2.5 text-sm text-wine">
                 {error}
               </p>
             ) : null}
 
-            <p className="mt-4 text-xs font-medium text-ink/55">
+            <p className="mt-4 font-mono text-[0.7rem] text-ink/50">
               One email when we launch. No spam, and we never sell your info.
             </p>
           </motion.form>

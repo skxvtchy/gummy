@@ -1,11 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Bagel Fat One", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
-  --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
 
-  --color-cream: #fff5ea;
-  --color-ink: #2a0b1e;
+  /* page */
+  --color-cream: #fffaea;
+  --color-paper: #fffcf2;
+  --color-ink: #121212;
+  --color-wine: #5e1a22;
+  --color-wine-deep: #43111a;
+  --color-sage: #d6dab5;
+  --color-butter: #fbefb8;
+  --color-mist: #f3f0e4;
+
+  /* flavors */
   --color-cherry: #ff1f4b;
   --color-mango: #ff8c00;
   --color-razz: #2b6bff;
@@ -52,75 +62,77 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 6rem;
 }
 
 body {
   background: var(--color-cream);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-weight: 380;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--color-cherry);
-  color: white;
+  background: var(--color-wine);
+  color: var(--color-cream);
 }
 
 @layer components {
-  /* Chunky candy-sticker button */
+  /* Thin, quiet pill buttons */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border-[3px] border-ink px-6 py-3 text-base font-extrabold tracking-tight transition-all duration-150 select-none;
-    box-shadow: 4px 4px 0 var(--color-ink);
-  }
-  .btn:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 6px 6px 0 var(--color-ink);
-  }
-  .btn:active {
-    transform: translate(3px, 3px);
-    box-shadow: 1px 1px 0 var(--color-ink);
+    @apply inline-flex items-center justify-center gap-2 rounded-full border px-6 py-2.5 text-[1.05rem] leading-tight transition-colors duration-200 select-none;
+    border-color: var(--color-ink);
   }
   .btn:disabled {
     @apply cursor-not-allowed opacity-60;
-    transform: none;
   }
   .btn:focus-visible {
-    outline: 3px solid var(--color-razz);
+    outline: 2px solid var(--color-wine);
     outline-offset: 3px;
   }
   .btn-primary {
-    @apply bg-cherry text-white;
+    @apply border-wine bg-wine text-cream hover:border-wine-deep hover:bg-wine-deep;
+  }
+  .btn-outline {
+    @apply bg-transparent text-ink hover:bg-ink hover:text-cream;
+  }
+  .btn-butter {
+    @apply bg-butter text-ink hover:bg-ink hover:text-cream;
   }
   .btn-light {
-    @apply bg-white text-ink;
-  }
-  .btn-yellow {
-    @apply bg-lemon text-ink;
+    @apply border-cream/80 bg-transparent text-cream hover:bg-cream hover:text-wine;
   }
 
-  .sticker {
-    @apply rounded-[2rem] border-[3px] border-ink bg-white;
-    box-shadow: 6px 6px 0 var(--color-ink);
+  .card {
+    @apply rounded-[2rem] border border-ink/15 bg-paper;
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full border-2 border-ink bg-white px-3 py-1 text-xs font-extrabold tracking-[0.12em] uppercase;
+    @apply inline-flex items-center gap-2 font-mono text-[0.8rem] tracking-wide;
   }
 
   .display {
     font-family: var(--font-display);
     font-weight: 400;
-    letter-spacing: -0.01em;
-    line-height: 0.92;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
   }
 
-  /* Candy text: glossy fill + chunky outline */
-  .candy-text {
-    color: var(--color-cherry);
-    -webkit-text-stroke: 3px var(--color-ink);
-    paint-order: stroke fill;
-    text-shadow: 5px 5px 0 var(--color-ink);
+  /* Film grain, layered over gradients */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
 }
 

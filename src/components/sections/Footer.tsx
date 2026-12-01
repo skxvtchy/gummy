@@ -1,67 +1,67 @@
 import Link from "next/link";
 import { WaitlistButton } from "@/components/waitlist/WaitlistProvider";
-import { FLAVORS, NUTRITION } from "@/lib/catalog";
+import { NUTRITION } from "@/lib/catalog";
 import { BRAND } from "@/lib/brand";
-import { GummyBearIcon, SunBearIcon } from "@/components/ui/icons";
+import { SunBearIcon } from "@/components/ui/icons";
+
+const LINKS = [
+  { href: "/#flavors", label: "Flavors" },
+  { href: "/#science", label: "What's inside" },
+  { href: "/#compare", label: "Compare" },
+  { href: "/#waitlist", label: "Waitlist" },
+  { href: "/#faq", label: "FAQ" },
+];
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-cherry text-white">
-      <div className="mx-auto max-w-6xl px-5 pt-24 pb-10">
-        <div className="flex flex-col items-center text-center">
-          <div className="flex -space-x-5">
-            {FLAVORS.map((f, i) => (
-              <GummyBearIcon
-                key={f.id}
-                color={f.color}
-                className="w-20 animate-wiggle drop-shadow-[3px_3px_0_var(--color-ink)] sm:w-24"
-                style={{ animationDelay: `${i * 0.25}s` }}
-              />
-            ))}
+    <footer className="grain overflow-hidden rounded-t-[3rem] bg-[linear-gradient(180deg,var(--color-cream)_0%,#f1d9c4_22%,#b9585a_55%,var(--color-wine)_80%,var(--color-wine-deep)_100%)] text-cream">
+      <div className="px-6 pt-14 pb-8 sm:px-10">
+        <div className="flex flex-col justify-between gap-10 md:flex-row md:items-start">
+          <div className="relative w-fit text-wine">
+            <p className="display text-[clamp(6rem,17vw,15rem)] leading-[0.85] italic">{BRAND.name.toLowerCase()}</p>
+            <SunBearIcon className="absolute -top-3 -right-8 size-14 sm:-right-10 sm:size-20" />
           </div>
-          <h2 className="display mt-6 text-[clamp(3rem,9vw,7.5rem)] [text-shadow:6px_6px_0_var(--color-ink)]">Ready to bite?</h2>
-          <WaitlistButton className="btn btn-yellow mt-8 text-xl">Join the waitlist ⚡</WaitlistButton>
+          <div className="max-w-xs text-ink md:pt-6">
+            <p className="text-lg leading-snug">Be first in line when {BRAND.name} drops, with a say in which flavor ships first.</p>
+            <WaitlistButton className="btn btn-primary mt-5">Join the waitlist</WaitlistButton>
+          </div>
         </div>
 
-        <div className="mt-24 grid gap-10 border-t-[3px] border-white/30 pt-10 md:grid-cols-[1.5fr_1fr_1fr]">
-          <div>
-            <span className="flex items-center gap-2">
-              <SunBearIcon className="size-12" />
-              <span className="display text-3xl">{BRAND.name}</span>
-            </span>
-            <p className="mt-3 max-w-xs font-semibold text-white/80">{BRAND.tagline} Caffeinated gummies for people who&apos;d rather chew than sip.</p>
-          </div>
+        <div className="mt-24 flex flex-col justify-between gap-12 md:flex-row md:items-end">
           <nav aria-label="Footer">
-            <p className="font-extrabold tracking-wider uppercase">Explore</p>
-            <ul className="mt-3 flex flex-col gap-2 font-semibold text-white/85">
-              <li><Link className="hover:underline" href="/#flavors">Flavors</Link></li>
-              <li><Link className="hover:underline" href="/#science">What&apos;s inside</Link></li>
-              <li><Link className="hover:underline" href="/#waitlist">Waitlist</Link></li>
-              <li><Link className="hover:underline" href="/#faq">FAQ</Link></li>
+            <ul className="flex flex-col gap-2.5 text-[1.05rem]">
+              {LINKS.map((l) => (
+                <li key={l.href}>
+                  <Link className="hover:underline hover:underline-offset-4" href={l.href}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <a className="hover:underline hover:underline-offset-4" href={`mailto:${BRAND.supportEmail}`}>
+                  Contact
+                </a>
+              </li>
             </ul>
           </nav>
-          <div>
-            <p className="font-extrabold tracking-wider uppercase">Say hi</p>
-            <ul className="mt-3 flex flex-col gap-2 font-semibold text-white/85">
-              <li><a className="hover:underline" href={`mailto:${BRAND.supportEmail}`}>{BRAND.supportEmail}</a></li>
-            </ul>
+
+          <div className="max-w-xl space-y-3 text-xs leading-relaxed text-cream/70">
+            <p>
+              <span className="text-cream">Caffeine warning:</span> Each gummy contains {NUTRITION.caffeinePerGummy}mg of caffeine.
+              Not recommended for children, people who are pregnant or nursing, or anyone sensitive to caffeine. Do not exceed{" "}
+              {NUTRITION.maxGummiesPerDay} gummies per day. Keep out of reach of children.
+            </p>
+            <p>
+              *These statements have not been evaluated by the Food and Drug Administration. This product is not intended to
+              diagnose, treat, cure, or prevent any disease.
+            </p>
           </div>
         </div>
 
-        <div className="mt-12 space-y-3 rounded-2xl bg-ink/25 p-5 text-xs leading-relaxed text-white/80">
-          <p>
-            <strong>Caffeine warning:</strong> Each gummy contains {NUTRITION.caffeinePerGummy}mg of caffeine. Not recommended for children,
-            people who are pregnant or nursing, or anyone sensitive to caffeine. Do not exceed {NUTRITION.maxGummiesPerDay} gummies per day.
-            Keep out of reach of children.
-          </p>
-          <p>
-            *These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose,
-            treat, cure, or prevent any disease.
-          </p>
+        <div className="mt-12 flex flex-col justify-between gap-2 border-t border-cream/15 pt-6 font-mono text-[0.7rem] text-cream/65 sm:flex-row">
+          <p>{BRAND.tagline}</p>
+          <p>© {BRAND.name}</p>
         </div>
-        <p className="mt-8 text-center text-sm font-semibold text-white/70">
-          © {BRAND.name}. Made with sunshine and a little too much caffeine.
-        </p>
       </div>
     </footer>
   );

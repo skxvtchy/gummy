@@ -15,7 +15,6 @@ export default function Home() {
         <Flavors />
         <Science />
         <Compare />
-        <Marquee tilt={1.5} className="bg-bubblegum" />
         <FAQ />
       </main>
       <Footer />

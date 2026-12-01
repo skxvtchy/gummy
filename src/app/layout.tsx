@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/bagel-fat-one";
-import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource-variable/inter-tight";
+import "@fontsource/ibm-plex-mono/400.css";
 import "./globals.css";
-import { Header } from "@/components/sections/Header";
+import { AnnouncementBar, Header } from "@/components/sections/Header";
 import { WaitlistProvider } from "@/components/waitlist/WaitlistProvider";
 import { BRAND } from "@/lib/brand";
 
@@ -21,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffc9da",
+  themeColor: "#fffaea",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -29,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className="h-full antialiased">
       <body className="flex min-h-full flex-col">
         <WaitlistProvider>
+          <AnnouncementBar />
           <Header />
           {children}
         </WaitlistProvider>

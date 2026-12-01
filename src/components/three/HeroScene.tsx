@@ -51,9 +51,9 @@ function createBackdropTexture() {
     canvas.width = canvas.height = size;
     const ctx = canvas.getContext("2d")!;
     const base = ctx.createLinearGradient(0, 0, size, size);
-    base.addColorStop(0, "#ffc9da");
-    base.addColorStop(0.55, "#ffe2e6");
-    base.addColorStop(1, "#ffd9b8");
+    base.addColorStop(0, "#f9e6d6");
+    base.addColorStop(0.55, "#fff4df");
+    base.addColorStop(1, "#f6dcc2");
     ctx.fillStyle = base;
     ctx.fillRect(0, 0, size, size);
     const blob = (x: number, y: number, r: number, color: string) => {
@@ -64,14 +64,14 @@ function createBackdropTexture() {
       ctx.fillRect(0, 0, size, size);
     };
     // sunrise glow behind the hero bear
-    blob(size * 0.7, size * 0.45, size * 0.46, "rgba(255,238,178,0.95)");
-    blob(size * 0.7, size * 0.45, size * 0.22, "rgba(255,250,232,0.9)");
-    blob(size * 0.95, size * 0.05, size * 0.4, "rgba(255,150,190,0.55)");
-    blob(size * 0.05, size * 0.98, size * 0.45, "rgba(255,196,120,0.55)");
+    blob(size * 0.7, size * 0.45, size * 0.5, "rgba(253,236,180,0.9)");
+    blob(size * 0.7, size * 0.45, size * 0.22, "rgba(255,251,238,0.85)");
+    blob(size * 0.98, size * 0.02, size * 0.42, "rgba(238,190,190,0.45)");
+    blob(size * 0.02, size * 0.98, size * 0.45, "rgba(214,218,181,0.6)");
     // dither to avoid banding
     const img = ctx.getImageData(0, 0, size, size);
     for (let i = 0; i < img.data.length; i += 4) {
-      const n = (Math.random() - 0.5) * 4;
+      const n = (Math.random() - 0.5) * 14;
       img.data[i] += n;
       img.data[i + 1] += n;
       img.data[i + 2] += n;

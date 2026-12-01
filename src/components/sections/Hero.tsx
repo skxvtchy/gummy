@@ -23,69 +23,65 @@ export function Hero() {
   return (
     <section
       ref={ref}
-      className="relative isolate min-h-[100svh] overflow-hidden bg-[linear-gradient(135deg,#ffc9da_0%,#ffe2e6_55%,#ffd9b8_100%)]"
+      className="relative isolate min-h-[calc(100svh-38px)] overflow-hidden bg-[linear-gradient(135deg,#f9e6d6_0%,#fff4df_55%,#f6dcc2_100%)]"
     >
       <div className={`absolute inset-0 -z-10 transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}>
         <HeroScene eventSource={ref} active={inView} reducedMotion={reduced} onReady={() => setReady(true)} />
       </div>
 
-      <div className="pointer-events-none mx-auto flex max-w-6xl flex-col px-5 pt-24 pb-6 sm:pt-28 md:min-h-[100svh] md:justify-center md:pt-24 md:pb-14">
-        <div className="max-w-xl">
-          <motion.p variants={fadeUp} initial="hidden" animate="show" custom={0} className="eyebrow pointer-events-auto">
-            <span className="size-2 animate-pulse rounded-full bg-cherry" /> Coming soon · Join the waitlist
+      <div className="pointer-events-none flex flex-col px-4 pt-32 pb-8 sm:px-[50px] md:min-h-[calc(100svh-38px)] md:justify-center md:pt-36 md:pb-16">
+        <div className="max-w-2xl">
+          <motion.p variants={fadeUp} initial="hidden" animate="show" custom={0} className="eyebrow text-ink/70">
+            Caffeinated gummies · Coming soon
           </motion.p>
-          <motion.h1 variants={fadeUp} initial="hidden" animate="show" custom={1} className="display mt-4 text-[clamp(2.8rem,min(8vw,11svh),6rem)]">
+          <motion.h1
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            custom={1}
+            className="display mt-5 text-[clamp(3.6rem,min(10vw,14svh),8.5rem)]"
+          >
             Bite into
             <br />
-            your <span className="candy-text inline-block -rotate-3">buzz.</span>
+            your <em className="text-wine">buzz.</em>
           </motion.h1>
           <motion.p
             variants={fadeUp}
             initial="hidden"
             animate="show"
             custom={2}
-            className="mt-4 max-w-md text-lg leading-snug font-semibold text-ink/80"
+            className="mt-6 max-w-md text-[1.1rem] leading-relaxed text-ink/80"
           >
             Juicy gummies with {NUTRITION.caffeinePerGummy}mg of natural caffeine and L&#8209;theanine for smooth, focused
             energy. No coffee, no can, no crash.
           </motion.p>
-          <motion.div variants={fadeUp} initial="hidden" animate="show" custom={3} className="pointer-events-auto mt-6">
+          <motion.div variants={fadeUp} initial="hidden" animate="show" custom={3} className="pointer-events-auto mt-8">
             <WaitlistSignup />
           </motion.div>
-          <motion.a
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={4}
-            href="#flavors"
-            className="pointer-events-auto mt-4 inline-block font-extrabold underline decoration-[3px] underline-offset-4"
-          >
-            Meet the flavors ↓
-          </motion.a>
         </div>
         {/* room for the 3D bear on phones (see MOBILE_BAND in HeroScene) */}
         <div aria-hidden="true" className="h-[44svh] md:hidden" />
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, scale: 0.6 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 1.6, type: "spring" }}
-        className="pointer-events-none absolute right-[4%] bottom-[7%] hidden rotate-6 rounded-2xl border-[3px] border-ink bg-lemon px-4 py-2 font-extrabold shadow-[4px_4px_0_var(--color-ink)] lg:block"
-      >
-        psst… squish the gummies 👆
-      </motion.div>
-
-      <a
+      <motion.a
+        variants={fadeUp}
+        initial="hidden"
+        animate="show"
+        custom={5}
         href="#flavors"
-        aria-label="Scroll to flavors"
-        className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-xs font-extrabold tracking-widest uppercase md:flex [@media(max-height:820px)]:!hidden"
+        className="btn btn-butter absolute bottom-6 left-4 hidden sm:left-[50px] md:inline-flex [@media(max-height:1000px)]:!hidden"
       >
-        Scroll
-        <span className="flex h-9 w-6 justify-center rounded-full border-[3px] border-ink pt-1.5">
-          <span className="h-2 w-1.5 animate-bounce rounded-full bg-ink" />
-        </span>
-      </a>
+        Meet the flavors
+      </motion.a>
+
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.6 }}
+        className="pointer-events-none absolute right-4 bottom-7 hidden font-mono text-xs text-ink/60 sm:right-[50px] lg:block"
+      >
+        (psst, squish the gummies)
+      </motion.p>
     </section>
   );
 }

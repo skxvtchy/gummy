@@ -18,77 +18,75 @@ const ROWS: { label: string; us: string | boolean; latte: string | boolean; can:
 function Cell({ value, highlight = false }: { value: string | boolean; highlight?: boolean }) {
   if (typeof value === "boolean") {
     return value ? (
-      <span className="inline-grid size-8 place-items-center rounded-full border-2 border-ink bg-apple text-lg font-black" aria-label="Yes">
+      <span className={`text-xl ${highlight ? "text-cream" : "text-ink"}`} aria-label="Yes">
         ✓
       </span>
     ) : (
-      <span className="inline-grid size-8 place-items-center rounded-full border-2 border-ink/30 text-lg font-black text-ink/40" aria-label="No">
-        ✕
+      <span className="text-xl text-ink/25" aria-label="No">
+        –
       </span>
     );
   }
-  return <span className={highlight ? "font-extrabold" : "font-semibold text-ink/70"}>{value}</span>;
+  return <span className={`font-mono text-[0.95rem] ${highlight ? "text-cream" : "text-ink/65"}`}>{value}</span>;
 }
 
 export function Compare() {
   return (
-    <section className="relative bg-cream py-24 sm:py-32">
-      <div className="mx-auto max-w-5xl px-5">
-        <Reveal className="text-center">
-          <p className="eyebrow">The honest comparison</p>
-          <h2 className="display mx-auto mt-4 max-w-3xl text-[clamp(2.4rem,5.5vw,4.5rem)]">
-            Ditch the cup. <span className="text-cherry">Keep the kick.</span>
-          </h2>
-        </Reveal>
+    <section id="compare" className="px-4 py-24 sm:px-[50px] sm:py-32">
+      <Reveal className="text-center">
+        <h2 className="display mx-auto max-w-3xl text-[clamp(3rem,6vw,5rem)]">
+          Ditch the cup. <em className="text-wine">Keep the kick.</em>
+        </h2>
+        <p className="mx-auto mt-4 max-w-md text-ink/70">The honest comparison, per serving.</p>
+      </Reveal>
 
-        <Reveal delay={0.1} className="mt-12">
-          <div className="sticker overflow-x-auto">
-            <table className="w-full min-w-[560px] border-collapse text-left">
-              <thead>
-                <tr className="border-b-[3px] border-ink">
-                  <th className="p-4 text-sm font-extrabold tracking-wider uppercase sm:p-5">Per serving</th>
-                  <th className="bg-blush p-4 text-center sm:p-5">
-                    <span className="flex items-center justify-center gap-1.5">
-                      <SunBearIcon className="size-7" />
-                      <span className="display text-xl">{BRAND.name}</span>
-                    </span>
-                    <span className="mt-0.5 block text-xs font-bold opacity-60">{serving} gummies</span>
+      <Reveal delay={0.1} className="mx-auto mt-12 max-w-5xl">
+        <div className="card overflow-x-auto">
+          <table className="w-full min-w-[560px] border-collapse text-left">
+            <thead>
+              <tr className="border-b border-ink/10">
+                <th className="p-4 align-bottom font-mono text-xs font-normal text-ink/55 sm:p-6">Per serving</th>
+                <th className="bg-wine p-4 text-center font-normal text-cream sm:p-6">
+                  <span className="flex items-center justify-center gap-2">
+                    <SunBearIcon className="size-7" />
+                    <span className="display text-3xl">{BRAND.name}</span>
+                  </span>
+                  <span className="mt-1 block font-mono text-xs text-cream/70">{serving} gummies</span>
+                </th>
+                <th className="p-4 text-center font-normal sm:p-6">
+                  <span className="display text-2xl">Coffee-shop latte</span>
+                  <span className="mt-1 block font-mono text-xs text-ink/55">16 oz</span>
+                </th>
+                <th className="p-4 text-center font-normal sm:p-6">
+                  <span className="display text-2xl">Energy drink</span>
+                  <span className="mt-1 block font-mono text-xs text-ink/55">16 oz can</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {ROWS.map((r, i) => (
+                <tr key={r.label} className={i < ROWS.length - 1 ? "border-b border-ink/10" : ""}>
+                  <th scope="row" className="p-4 font-normal sm:px-6">
+                    {r.label}
                   </th>
-                  <th className="p-4 text-center font-extrabold sm:p-5">
-                    Coffee-shop latte
-                    <span className="block text-xs font-bold opacity-60">16 oz</span>
-                  </th>
-                  <th className="p-4 text-center font-extrabold sm:p-5">
-                    Energy drink
-                    <span className="block text-xs font-bold opacity-60">16 oz can</span>
-                  </th>
+                  <td className="border-b border-cream/10 bg-wine p-4 text-center sm:px-6">
+                    <Cell value={r.us} highlight />
+                  </td>
+                  <td className="p-4 text-center sm:px-6">
+                    <Cell value={r.latte} />
+                  </td>
+                  <td className="p-4 text-center sm:px-6">
+                    <Cell value={r.can} />
+                  </td>
                 </tr>
-              </thead>
-              <tbody>
-                {ROWS.map((r, i) => (
-                  <tr key={r.label} className={i < ROWS.length - 1 ? "border-b-2 border-ink/10" : ""}>
-                    <th scope="row" className="p-4 font-bold sm:p-5">
-                      {r.label}
-                    </th>
-                    <td className="bg-blush p-4 text-center sm:p-5">
-                      <Cell value={r.us} highlight />
-                    </td>
-                    <td className="p-4 text-center sm:p-5">
-                      <Cell value={r.latte} />
-                    </td>
-                    <td className="p-4 text-center sm:p-5">
-                      <Cell value={r.can} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-4 text-center text-xs font-medium text-ink/50">
-            Latte and energy drink figures are typical values for popular sweetened drinks and vary by brand.
-          </p>
-        </Reveal>
-      </div>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-center font-mono text-[0.7rem] text-ink/45">
+          Latte and energy drink figures are typical values for popular sweetened drinks and vary by brand.
+        </p>
+      </Reveal>
     </section>
   );
 }

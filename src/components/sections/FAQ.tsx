@@ -38,23 +38,26 @@ const FAQS = [
 
 export function FAQ() {
   return (
-    <section id="faq" className="bg-cream py-24 sm:py-32">
-      <div className="mx-auto max-w-3xl px-5">
-        <Reveal className="text-center">
-          <p className="eyebrow">FAQ</p>
-          <h2 className="display mt-4 text-[clamp(2.4rem,5.5vw,4.5rem)]">Questions? Chew on these.</h2>
+    <section id="faq" className="px-4 pt-8 pb-28 sm:px-[50px] sm:pb-36">
+      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1fr_1.6fr] md:gap-16">
+        <Reveal>
+          <h2 className="display text-[clamp(3rem,6vw,5rem)]">
+            Questions?
+            <br />
+            <em className="text-wine">Chew on these.</em>
+          </h2>
         </Reveal>
-        <div className="mt-12 flex flex-col gap-4">
+        <div className="border-t border-ink/15">
           {FAQS.map((f, i) => (
-            <Reveal key={f.q} delay={i * 0.04}>
-              <details className="group sticker overflow-hidden !shadow-[4px_4px_0_var(--color-ink)] open:bg-blush">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-lg font-extrabold [&::-webkit-details-marker]:hidden">
+            <Reveal key={f.q} delay={i * 0.03} y={12}>
+              <details className="group border-b border-ink/15">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg transition-colors hover:text-wine [&::-webkit-details-marker]:hidden">
                   {f.q}
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full border-[3px] border-ink bg-lemon text-xl font-black transition-transform duration-300 group-open:rotate-45">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full border border-ink/30 text-lg font-light transition-transform duration-300 group-open:rotate-45">
                     +
                   </span>
                 </summary>
-                <p className="px-5 pb-5 leading-relaxed font-medium text-ink/80">{f.a}</p>
+                <p className="max-w-2xl pb-6 leading-relaxed text-ink/70">{f.a}</p>
               </details>
             </Reveal>
           ))}
